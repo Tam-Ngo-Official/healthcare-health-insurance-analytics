@@ -1,5 +1,3 @@
--- Healthcare & Health Insurance Analytics: one-time cleaning per source
--- Run each query once, save/export the result, use it for every sheet.
 
 -- ============================================================
 -- Source 1: healthcare_dataset (Prasad Patil, Kaggle, CC0)
@@ -24,7 +22,7 @@ SELECT DISTINCT
   DATE_DIFF(discharge_date, date_of_admission, DAY) AS length_of_stay_days,
   medication,
   test_results,
-  CASE WHEN age < 18 THEN 'Under 18'   -- 116 rows (0.21%), too small to chart alone
+  CASE WHEN age < 18 THEN 'Under 18'   -- only 116 rows, too small to appear in chart
        WHEN age < 35 THEN '18-34'
        WHEN age < 50 THEN '35-49'
        WHEN age < 65 THEN '50-64'
